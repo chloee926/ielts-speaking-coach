@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chloe 雅思口语每日打卡训练营</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #667085;
+      --line: #e5e7eb;
+      --brand: #4f46e5;
+      --brand2: #06b6d4;
+      --soft: #eef2ff;
+      --green: #16a34a;
+      --amber: #d97706;
+      --red: #dc2626;
+      --shadow: 0 16px 42px rgba(15,23,42,.08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(circle at top left, rgba(79,70,229,.14), transparent 30%), radial-gradient(circle at top right, rgba(6,182,212,.13), transparent 34%), var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    header, main { max-width: 1220px; margin: 0 auto; padding: 22px; }
+    .hero {
+      border-radius: 30px;
+      padding: 30px;
+      color: #fff;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 20px;
+      align-items: end;
+    }
+    h1 { margin: 0 0 10px; font-size: 34px; letter-spacing: -.8px; }
+    h2 { margin: 0 0 14px; font-size: 23px; }
+    h3 { margin: 0 0 10px; font-size: 18px; }
+    p { line-height: 1.72; }
+    .hero p { margin: 0; color: rgba(255,255,255,.9); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .stat { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.24); border-radius: 18px; padding: 14px; }
+    .stat strong { display: block; font-size: 25px; }
+    .layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+    .card { background: var(--card); border: 1px solid rgba(226,232,240,.9); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .sticky { position: sticky; top: 16px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    button, select, textarea, input { font: inherit; }
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 11px 14px;
+      background: var(--soft);
+      color: #3730a3;
+      cursor: pointer;
+      font-weight: 750;
+      min-height: 42px;
+    }
+    button.primary { color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand2)); }
+    button.ghost { background: #f8fafc; color: var(--ink); border: 1px solid var(--line); }
+    button.danger { background: #fee2e2; color: #991b1b; }
+    button.active { color: #fff; background: var(--brand); }
+    select, textarea, input[type="text"], input[type="password"], input[type="url"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 12px 13px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      font-size: 16px;
+    }
+    textarea { min-height: 210px; resize: vertical; line-height: 1.65; }
+    label { display: block; font-weight: 760; margin: 12px 0 7px; }
+    .muted { color: var(--muted); }
+    .mini { font-size: 13px; }
+    .pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 5px 10px; margin: 4px 5px 4px 0; font-size: 13px; background: #f1f5f9; color: #475569; }
+    .pill.brand { background: var(--soft); color: #3730a3; }
+    .pill.good { background: #dcfce7; color: #166534; }
+    .pill.warn { background: #fef3c7; color: #92400e; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .three { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .panel { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: #f8fafc; }
+    .progress { height: 12px; border-radius: 999px; background: #e5e7eb; overflow: hidden; margin: 14px 0; }
+    .progress span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--brand), var(--brand2)); transition: .25s; }
+    .check { display: flex; gap: 10px; align-items: start; border-bottom: 1px dashed var(--line); padding: 11px 0; }
+    .check:last-child { border-bottom: 0; }
+    .check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brand); }
+    .roadmap { display: grid; gap: 12px; counter-reset: step; }
+    .road { position: relative; border: 1px solid var(--line); border-radius: 18px; padding: 15px 15px 15px 56px; background: #fff; }
+    .road::before { counter-increment: step; content: counter(step); position: absolute; left: 16px; top: 16px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; background: linear-gradient(135deg, var(--brand), var(--brand2)); }
+    .question-box { background: #111827; color: #fff; border-radius: 20px; padding: 18px; margin: 14px 0; }
+    .question-box p { color: rgba(255,255,255,.86); margin: 8px 0 0; }
+    .framework { border: 1px solid #c7d2fe; background: #eef2ff; color: #312e81; border-radius: 18px; padding: 15px; margin: 14px 0; }
+    .framework ul { margin: 8px 0 0; padding-left: 20px; }
+    .answer-card { border-left: 4px solid var(--brand); background: #f8fafc; border-radius: 15px; padding: 14px 16px; margin: 12px 0; }
+    .topic-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .topic-card { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: #fff; }
+    .topic-card p { margin: 7px 0; }
+    .rubric { width: 100%; border-collapse: collapse; border-radius: 16px; overflow: hidden; }
+    .rubric th, .rubric td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .rubric th { background: #f1f5f9; }
+    .history-item { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; background: #fff; }
+    details.config { border: 1px dashed #cbd5e1; border-radius: 16px; padding: 12px 14px; background: #fff; margin-top: 14px; }
+    details.config summary { cursor: pointer; font-weight: 760; }
+    .toast { position: fixed; right: 18px; bottom: 18px; padding: 13px 15px; color: #fff; background: #111827; border-radius: 14px; box-shadow: var(--shadow); display: none; z-index: 99; }
+    .loading { display: none; color: var(--brand); font-weight: 800; }
+    @media (max-width: 980px) {
+      header, main { padding: 14px; }
+      .hero, .layout, .two, .three, .topic-grid { grid-template-columns: 1fr; }
+      .sticky { position: static; }
+      h1 { font-size: 27px; }
+      .hero-stats { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      header { padding-bottom: 8px; }
+      main { padding-bottom: 90px; }
+      .hero { padding: 22px; border-radius: 22px; }
+      .card { padding: 16px; border-radius: 18px; }
+      .tabs { position: sticky; top: 0; z-index: 10; padding: 8px 0; background: rgba(246,247,251,.94); backdrop-filter: blur(10px); }
+      .tabs button { flex: 1 1 calc(50% - 8px); padding: 9px 8px; }
+      textarea { min-height: 230px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div>
+        <span class="pill" style="background:rgba(255,255,255,.16);color:#fff">IELTS Speaking · Daily Coach</span>
+        <h1>Chloe 雅思口语每日打卡训练营</h1>
+        <p>一个固定打开、立刻练习、持续监督自己的口语训练网页：每天 3 题，按阶段推进，回答后获得评分、高分框架和专属语料沉淀。</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong id="streak">0</strong><span>连续打卡</span></div>
+        <div class="stat"><strong id="todayPct">0%</strong><span>今日完成</span></div>
+        <div class="stat"><strong>8.0</strong><span>目标分数</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout">
+      <aside class="card sticky">
+        <h2>今日打卡</h2>
+        <p class="muted mini" id="todayText"></p>
+        <div class="progress"><span id="progressBar"></span></div>
+        <div id="checklist"></div>
+        <button class="primary" style="width:100%;margin-top:12px" onclick="completeToday()">完成今日打卡</button>
+        <button class="ghost" style="width:100%;margin-top:10px" onclick="resetToday()">重置今日</button>
+        <hr style="border:0;border-top:1px solid var(--line);margin:18px 0" />
+        <h3>当前阶段</h3>
+        <div id="phasePicker"></div>
+      </aside>
+
+      <section>
+        <nav class="tabs">
+          <button class="active" onclick="showSection('daily', this)">今日路径</button>
+          <button onclick="showSection('practice', this)">开始练习</button>
+          <button onclick="showSection('corpus', this)">高分语料库</button>
+          <button onclick="showSection('history', this)">记录</button>
+        </nav>
+
+        <div id="daily" class="section active">
+          <div class="card">
+            <h2 id="phaseTitle"></h2>
+            <p id="phaseDesc" class="muted"></p>
+            <div class="three" id="phaseGoals"></div>
+          </div>
+          <div class="card" style="margin-top:18px">
+            <h2>每天只走这条路径</h2>
+            <p class="muted">这个页面的第一性原理：减少选择成本，监督你每天开口。你不用想今天练什么，照下面 6 步走完即可。</p>
+            <div class="roadmap" id="dailyRoadmap"></div>
+          </div>
+          <div class="card" style="margin-top:18px">
+            <h2>今天推荐 3 题</h2>
+            <div class="three" id="todayQuestions"></div>
+          </div>
+        </div>
+
+        <div id="practice" class="section">
+          <div class="card">
+            <h2>开始练习</h2>
+            <p class="muted">选择题目后直接英文作答。每道题下方都有高分框架，先按框架说，再用 AI 打分官升级到 Band 8。</p>
+            <div class="two">
+              <div>
+                <label>题目类型</label>
+                <select id="partSelect" onchange="renderQuestionOptions()">
+                  <option value="part1">Part 1 快问快答</option>
+                  <option value="part2">Part 2 两分钟独白</option>
+                  <option value="part3">Part 3 深度讨论</option>
+                </select>
+              </div>
+              <div>
+                <label>Topic</label>
+                <select id="topicSelect" onchange="renderQuestionOptions()"></select>
+              </div>
+            </div>
+            <label>题目</label>
+            <select id="questionSelect" onchange="showQuestion()"></select>
+            <div class="question-box">
+              <strong id="questionTitle"></strong>
+              <p id="questionHint"></p>
+            </div>
+            <div class="framework" id="answerFramework"></div>
+            <div class="tabs">
+              <button class="ghost" onclick="randomQuestion()">随机换题</button>
+              <button class="ghost" onclick="insertStructure()">插入框架</button>
+              <button class="ghost" onclick="startSpeech()">语音转写</button>
+              <button class="ghost" onclick="stopSpeech()">停止转写</button>
+            </div>
+            <label>你的英文回答</label>
+            <textarea id="answerInput" placeholder="Please type or dictate your answer here..."></textarea>
+            <div class="tabs" style="margin-top:12px">
+              <button class="primary" onclick="scoreAnswer()">提交 AI 打分</button>
+              <button class="ghost" onclick="savePracticeOnly()">仅保存</button>
+              <button class="danger" onclick="clearAnswer()">清空</button>
+              <span class="loading" id="loading">AI 正在评分...</span>
+            </div>
+
+            <details class="config">
+              <summary>AI 打分配置：SSO / 自定义 OpenAI-compatible</summary>
+              <p class="muted mini">默认用公司 SSO；如果部署到 GitHub Pages 或用普通 WiFi，可切换为自定义接口。配置只保存在当前浏览器本地，不会写进网页代码。</p>
+              <label>AI 提供方</label>
+              <select id="providerSelect" onchange="toggleProviderHelp()">
+                <option value="sso">公司 SSO 模型代理</option>
+                <option value="custom">自定义 OpenAI-compatible 接口</option>
+              </select>
+              <div class="two">
+                <div><label>接口地址</label><input id="apiBaseInput" type="url" placeholder="https://api.openai.com/v1/chat/completions" /></div>
+                <div><label>模型名称</label><input id="modelInput" type="text" placeholder="gpt-4o-mini / deepseek-chat / qwen-plus" /></div>
+              </div>
+              <label>API Key</label>
+              <input id="apiKeyInput" type="password" placeholder="sk-..." />
+              <div class="tabs" style="margin-top:12px">
+                <button class="primary" onclick="saveAiConfig()">保存配置</button>
+                <button class="ghost" onclick="resetAiConfig()">恢复默认 SSO</button>
+              </div>
+              <p class="muted mini" id="providerHelp"></p>
+            </details>
+          </div>
+          <div class="card" style="margin-top:18px">
+            <h2>评分与高分答案</h2>
+            <div id="scoreResult" class="muted">提交回答后，这里会显示总分预估、四项评分、扣分点、Band 8 高分答案和可背词块。</div>
+          </div>
+        </div>
+
+        <div id="corpus" class="section">
+          <div class="card">
+            <h2>Chloe 高分语料库</h2>
+            <p class="muted">这里替代原来的“网页设置页”，专注放你真正需要反复看的内容：评分标准、Topic 题库、HR 专属素材、Part 3 观点库、高分答案库。</p>
+            <div class="tabs" id="corpusTabs"></div>
+            <div id="corpusContent"></div>
+          </div>
+        </div>
+
+        <div id="history" class="section">
+          <div class="card">
+            <h2>打卡与练习记录</h2>
+            <p class="muted">记录默认保存在当前浏览器。部署到 GitHub Pages 后，手机和电脑可打开同一个网址；如需多端记录同步，后续需要接云端数据库。</p>
+            <div class="tabs">
+              <button class="ghost" onclick="exportHistory()">导出记录</button>
+              <button class="danger" onclick="clearHistory()">清空记录</button>
+            </div>
+            <div id="historyList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_SSO_API_URL = 'https://ntsgw.woa.com/api/sso/llm-proxy-service/api/v1/chat/completions';
+    const DEFAULT_SSO_MODEL = 'HY-2.0-instruct-20251111';
+    const todayKey = new Date().toISOString().slice(0, 10);
+
+    const phases = [
+      { id:'phase1', name:'阶段 1：5 → 6.5', weeks:'第 1-4 周', desc:'先解决说不长、说不稳、容易卡词。目标是 Part 1 能说 20-35 秒，Part 2 能稳定说满 1分40秒。', goals:['先说稳，不追求复杂词','建立 20 个高频话题素材','每天录音/转写并复盘'] },
+      { id:'phase2', name:'阶段 2：6.5 → 7.5', weeks:'第 5-12 周', desc:'提升内容质量、词汇精准度和 Part 3 抽象讨论能力。让答案像真实交流，而不是模板背诵。', goals:['每个 Topic 沉淀 5-8 个词块','每周 2 次完整 mock','Part 3 练原因/影响/对比/让步'] },
+      { id:'phase3', name:'阶段 3：7.5 → 8', weeks:'第 13-20 周', desc:'冲刺 Band 8：自然、精准、有观点。重点训练 Part 3 深度、复杂句稳定性和临场发挥。', goals:['Part 3 每题 45-60 秒','同一素材迁移到 5 类题','每个答案做内容/词汇/语法三轮升级'] }
+    ];
+
+    const checklist = ['看今日 3 题', '完成 Part 1', '完成 Part 2', '完成 Part 3', '提交一次 AI 打分', '沉淀 3 个词块'];
+    const dailyTasks = [
+      ['打开网页，先看今日 3 题', '不临时挑题，减少选择成本。'],
+      ['按题目下方高分框架准备', 'Part 1 用 A-R-E；Part 2 用 P-D-F-I；Part 3 用 O-R-E-C。'],
+      ['开口说，不要先写完整稿', '可以用语音转写，也可以直接打英文。'],
+      ['提交 AI 打分', '看总分、四项分、扣分点和 Band 8 答案。'],
+      ['用高分框架重说一遍', '不要背全文，用自己的经历替换。'],
+      ['完成打卡并沉淀语料', '记录 3 个今天最值得背的表达。']
+    ];
+
+    const answerFrameworks = {
+      part1: { title:'Part 1 高分框架：A-R-E', bullets:['Answer：先直接回答。','Reason：给具体原因。','Example/Extension：补一个生活或 HR 工作细节。'], starter:'To be honest, I’d say... mainly because... For example, in my work as an HR professional...' },
+      part2: { title:'Part 2 高分框架：P-D-F-I', bullets:['Past/background：交代时间、人物和场景。','Details：讲 2-3 个关键动作。','Feeling：加入压力、挑战或成就感。','Influence：总结这件事如何改变你。'], starter:'I’d like to talk about a work-related experience that happened... The main challenge was... What I did was... Looking back, it taught me...' },
+      part3: { title:'Part 3 高分框架：O-R-E-C', bullets:['Opinion：先给清晰观点。','Reason：解释背后原因。','Example：用公司/HR/年轻员工例子支撑。','Concession：加让步或对比，体现思辨。'], starter:'From my perspective,... This is largely because... A good example would be... That said, this does not necessarily mean...' }
+    };
+
+    const bank = {
+      Work:{ part1:['What do you like most about your job?','What do you usually do at work?','Do you prefer working alone or in a team?','What skills are important in your job?','Is your job stressful?','Would you like to change your job in the future?'], part2:['Describe a person who is good at their job.','Describe a time when you were very busy at work.','Describe a successful project you worked on.','Describe a difficult problem you solved at work.'], part3:['What makes a job attractive to young people?','Why do people change jobs frequently?','How can companies motivate employees?','Is job stability still important today?','What qualities make a good leader?'] },
+      HR_Recruitment:{ part1:['Do you enjoy meeting new people?','Are communication skills important in your job?','Do you often make decisions at work?','Do you use data in your work?'], part2:['Describe a time when you helped a candidate.','Describe a time when you had to align expectations with others.','Describe a time when you used data to solve a work problem.','Describe a training or interview experience.'], part3:['What makes a company attractive to candidates?','How can companies improve candidate experience?','Should interviews be more structured?','How can HR reduce bias in recruitment?','What skills will HR professionals need in the future?'] },
+      Technology_AI:{ part1:['Do you often use technology at work?','What app do you use most often?','Are you interested in AI?','Do you think technology saves time?','Do you prefer online or face-to-face communication?'], part2:['Describe a useful piece of technology.','Describe an app that helps you work or study.','Describe a change brought by technology.','Describe a time when AI helped you.'], part3:['How has technology changed the workplace?','Will AI replace some human jobs?','What are the risks of using AI at work?','Should companies train employees to use AI?','Is technology making communication better or worse?'] },
+      Communication:{ part1:['Do you prefer texting or calling?','Are you good at communicating with others?','Is listening important?','How do you keep in touch with friends?','Do you like giving advice?'], part2:['Describe a person you enjoy talking with.','Describe a difficult conversation you had.','Describe a time when you gave someone useful advice.','Describe a misunderstanding you experienced.'], part3:['Why are communication skills important?','What causes misunderstandings at work?','Is face-to-face communication still necessary?','Are people becoming less patient in communication?','How can people improve listening skills?'] },
+      Learning:{ part1:['Do you enjoy learning new things?','What skill would you like to learn?','Do you prefer online or offline learning?','Did you enjoy studying when you were young?','Do you like learning languages?'], part2:['Describe a skill you want to learn.','Describe something useful you learned recently.','Describe a course or training session you attended.','Describe a teacher who influenced you.'], part3:['Why do adults need lifelong learning?','Is online learning effective?','Should companies pay for employee training?','What makes learning difficult for busy people?','What skills will be important in the future?'] },
+      Hometown:{ part1:['Where is your hometown?','Is it a good place to live?','Has your hometown changed much?','Would you recommend tourists to visit it?'], part2:['Describe an interesting place in your hometown.','Describe a change in your hometown.','Describe a local festival or tradition.'], part3:['Why do people leave their hometowns?','How can cities preserve local culture?','What changes do modern cities need?','Is it better to live in a big city or small town?'] },
+      Home:{ part1:['Do you live in a house or an apartment?','What is your favorite room?','Is your home quiet or noisy?','Would you like to move?'], part2:['Describe your ideal home.','Describe a room you spend a lot of time in.','Describe a place where you feel relaxed.'], part3:['What makes a home comfortable?','How have homes changed in recent years?','Should young people buy a home early?','Why do people decorate their homes?'] },
+      City:{ part1:['Do you like the city you live in?','Is your city suitable for young people?','Would you like to live in another city?','What do you usually do on weekends?'], part2:['Describe a city you would like to visit.','Describe a quiet place in a city.','Describe a public place you like.'], part3:['Why do people move to big cities?','What problems do big cities have?','What makes a city livable?','How can cities attract young workers?'] },
+      Travel:{ part1:['Do you like travelling?','Do you prefer travelling alone or with others?','What kind of places do you like visiting?','Do you plan your trips carefully?'], part2:['Describe a trip you enjoyed.','Describe a place you would like to visit.','Describe a journey that did not go as planned.'], part3:['Why do people travel?','How does tourism affect local communities?','Is international travel important?','Will virtual travel become popular?'] },
+      Friends:{ part1:['Do you have many friends?','How often do you meet friends?','What qualities do you value in a friend?','Do you prefer old friends or new friends?'], part2:['Describe a close friend.','Describe a friend who made an important decision.','Describe a time when a friend helped you.'], part3:['Why are friendships important?','Do adults find it harder to make friends?','Has technology changed friendship?','What makes a friendship last?'] },
+      Family:{ part1:['Are you close to your family?','Do you often spend time with family?','Who do you talk to most in your family?','Did your family influence your career choice?'], part2:['Describe a family member you admire.','Describe a family event you remember.','Describe advice from a family member.'], part3:['How has family life changed?','Should young people live with parents?','What responsibilities do family members have?','Is family support important for career development?'] },
+      Time_Stress:{ part1:['Are you often busy?','How do you manage your time?','What do you do when stressed?','Do you like making plans?'], part2:['Describe a time when you were very busy.','Describe a habit you want to develop.','Describe a time when you had to change your plan.'], part3:['Why are people busier than before?','How can companies reduce employee stress?','Is work-life balance more important now?','How can people manage pressure better?'] },
+      Health:{ part1:['Do you have a healthy lifestyle?','Do you exercise often?','What do you do to relax?','Do you think sleep is important?'], part2:['Describe something you do to stay healthy.','Describe a sport or exercise you enjoy.','Describe a time when you changed a habit.'], part3:['Why is health important?','Should companies care about employee wellbeing?','Are young people healthier than before?','How can governments encourage healthy lifestyles?'] },
+      Reading_News:{ part1:['Do you like reading?','What do you usually read?','Do you read news every day?','Do you prefer online news or newspapers?'], part2:['Describe a useful article or book.','Describe a news story you found interesting.','Describe something you learned from reading.'], part3:['Why is reading important?','Do people read less than before?','How has the internet changed information access?','Should people trust online news?'] },
+      Food:{ part1:['What food do you like?','Do you prefer eating at home or outside?','Can you cook?','Do you like trying new food?'], part2:['Describe a meal you enjoyed.','Describe a restaurant you like.','Describe traditional food from your hometown.'], part3:['Why do people like eating out?','Has diet changed in modern society?','Is traditional food important?','Should children learn to cook?'] },
+      Shopping_Money:{ part1:['Do you like shopping?','Do you prefer online shopping?','Do you save money?','What do you usually spend money on?'], part2:['Describe something useful you bought.','Describe a gift you bought for someone.','Describe an expensive item you want to buy.'], part3:['Why do people buy things they do not need?','Has online shopping changed consumer behavior?','Should young people learn financial management?','Is money the most important factor in career choice?'] },
+      Environment:{ part1:['Do you care about the environment?','Do you recycle?','Is your city clean?','Do you use public transport?'], part2:['Describe a beautiful natural place.','Describe an environmental problem you know.','Describe something you do to protect the environment.'], part3:['What environmental problems are serious today?','Should companies be responsible for sustainability?','How can individuals protect the environment?','Is economic growth more important than environmental protection?'] },
+      Culture_Art:{ part1:['Do you like art?','Do you visit museums?','Are traditional festivals important?','Do you like cultural events?'], part2:['Describe a cultural event you attended.','Describe a piece of art you like.','Describe a tradition in your country.'], part3:['Why is culture important?','Should young people learn about traditional culture?','How does globalization affect local culture?','Should governments support the arts?'] },
+      Music_Movies:{ part1:['Do you like music?','What kind of music do you listen to?','Do you like watching movies?','Do you prefer watching movies at home or in cinema?'], part2:['Describe a song you like.','Describe a movie you enjoyed.','Describe a performance you watched.'], part3:['Why do people enjoy music?','Can movies influence society?','Has streaming changed entertainment?','Should children learn music?'] },
+      Rules_Decisions:{ part1:['Do you like making decisions?','Do you follow rules?','Are rules important at work?','Do you make decisions quickly?'], part2:['Describe a difficult decision you made.','Describe an important rule you follow.','Describe a time when you changed your mind.'], part3:['Why are rules necessary?','Should companies have strict rules?','How can people make better decisions?','Is it better to decide alone or ask others?'] },
+      Success_Change:{ part1:['Do you like changes?','What goal do you want to achieve?','What does success mean to you?','Have you changed anything recently?'], part2:['Describe a goal you want to achieve.','Describe a successful person you know.','Describe a change you experienced recently.'], part3:['Why do people fear change?','How can people adapt to change?','Is success mainly about money?','What changes may happen in the future workplace?'] }
+    };
+
+    const hrStories = [
+      ['紧急招聘项目','urgent hiring needs / clarify hiring criteria / align expectations / under tight deadlines','Recruitment is not just about filling vacancies; it is about understanding what the business really needs.'],
+      ['业务方需求校准','manage expectations / market feedback / find common ground','Good communication is not about persuading others, but helping both sides see the same reality.'],
+      ['AI 提升效率','streamline repetitive tasks / generate a first draft / human judgment','I see AI as a thinking partner rather than a replacement.'],
+      ['启发我的领导','stay calm under pressure / think strategically / constructive feedback','She could turn a messy situation into a clear action plan.'],
+      ['从错误中学习','align expectations upfront / role calibration / structured checklist','It pushed me to become more structured and proactive.'],
+      ['招聘旺季协作','clear ownership / shared candidate resources / timely updates','Teamwork requires clear ownership, timely communication and mutual trust.'],
+      ['帮助候选人','candidate experience / reduce anxiety / informed decision','Candidates deserve respect and clear information even when the result is uncertain.'],
+      ['速度和质量取舍','short-term pressure / long-term impact / sustainable outcome','A fast decision is not necessarily a good decision.'],
+      ['时间管理','competing priorities / time-blocking / protect my energy','Being busy is not the same as being productive.'],
+      ['学习雅思口语','communicate with confidence / deliberate practice / structured feedback','Learning IELTS speaking is a way to become a clearer communicator.'],
+      ['面试官培训','structured interview / evaluation criteria / reduce bias','Structured interviews make the process fairer for both sides.'],
+      ['校园招聘','young talent / growth opportunities / sense of purpose','Young candidates are looking for a place where they can grow and feel valued.'],
+      ['老板沟通','manage upward / frame the problem / practical recommendation','Managing upward requires both courage and tact.'],
+      ['流程优化','process optimisation / remove unnecessary steps / measurable improvement','Small process improvements can create a big difference when repeated.'],
+      ['未来工作','adaptability / human-AI collaboration / transferable skills','The most competitive people can learn, unlearn and work with technology effectively.']
+    ];
+
+    const band8Answers = [
+      ['What do you like most about your job?', 'What I enjoy most is the combination of people interaction and problem-solving. In HR, especially recruitment, you are not just filling vacancies; you are trying to understand what the business really needs and whether a candidate can grow with the team. It can be demanding, particularly when hiring priorities shift at short notice, but I find it rewarding when I can bring clarity to a complex situation and help both sides make a better decision.'],
+      ['Do you think AI will replace HR professionals?', 'I don’t think AI will fully replace HR professionals, but it will definitely change the nature of the job. AI can handle repetitive tasks such as summarising resumes, generating interview questions or identifying patterns in recruitment data. However, HR decisions often involve motivation, trust, culture fit and long-term potential, which require human judgment. That said, HR people who refuse to use AI may be replaced by those who can use it effectively.'],
+      ['Why do people change jobs frequently?', 'The biggest reason is probably the desire for faster growth. In many industries, switching jobs can give people access to better opportunities, higher pay or a more suitable culture. Younger employees, in particular, often value learning and flexibility more than long-term stability. That said, frequent job-hopping can be risky if there is no clear logic behind each move.'],
+      ['Describe a time when you solved a problem at work.', 'I’d like to talk about a recruitment project where the business team urgently needed a key role, but the requirements were unclear. At first, everyone was under pressure and the process became inefficient. I arranged a calibration meeting with the hiring manager, broke the role down into must-have skills and nice-to-have qualities, and used market feedback to reset expectations. In the end, the team became more aligned and the process moved much faster. It taught me that problem-solving is often about bringing clarity to a messy situation.'],
+      ['What makes a good leader?', 'A good leader needs more than technical expertise. From my perspective, the most important quality is the ability to provide clarity when things are uncertain. People naturally feel anxious when priorities change, so a leader should explain the direction, listen to concerns and make decisions without creating unnecessary pressure. At the same time, a good leader should give people room to grow rather than simply telling them what to do.'],
+      ['Is work-life balance more important now?', 'Yes, I think it has become much more important, especially for younger employees. People are no longer willing to sacrifice their health and personal life for a job that does not offer growth or recognition. From an HR perspective, work-life balance is not just a personal issue; it also affects retention, motivation and long-term productivity. However, balance does not always mean working less. It means managing energy and priorities more intentionally.']
+    ];
+
+    const corpus = {
+      '评分标准': () => `<table class="rubric"><thead><tr><th>Band</th><th>流利连贯</th><th>词汇</th><th>语法</th><th>发音</th></tr></thead><tbody><tr><td>5</td><td>停顿多，答案短</td><td>词汇有限，重复多</td><td>简单句为主，复杂句错误多</td><td>基本可懂但重音节奏弱</td></tr><tr><td>6</td><td>能持续表达但不自然</td><td>能谈多数话题但精准度一般</td><td>尝试复杂句但不稳定</td><td>清楚但语调控制一般</td></tr><tr><td>7</td><td>较自然，有结构</td><td>词汇灵活，有搭配</td><td>复杂句较多，错误不影响理解</td><td>清楚，有一定节奏</td></tr><tr><td>8</td><td>自然流畅，观点组织清晰</td><td>精准改述，collocation 丰富</td><td>复杂结构灵活，错误少</td><td>清晰自然，重音语调有效</td></tr></tbody></table>`,
+      '完整 Topic 题库': () => renderQuestionCorpus(),
+      'HR 专属故事': () => `<div class="topic-grid">${hrStories.map(([t,w,s]) => `<div class="topic-card"><h3>${t}</h3><p class="muted"><strong>词块：</strong>${w}</p><p><strong>高分句：</strong>${s}</p></div>`).join('')}</div>`,
+      'Part 3 观点库': () => `<div class="topic-grid">${[
+        ['Work','Young people today are not only looking for job security; they also care about growth, flexibility and meaningful work.'],
+        ['AI','AI may replace repetitive tasks, but it is much harder to replace judgment, empathy and the ability to handle ambiguity.'],
+        ['Communication','Good communication is not about talking more; it is about reducing misunderstandings and aligning people around the same goal.'],
+        ['Leadership','A good leader provides clarity when things are uncertain and helps people stay focused under pressure.'],
+        ['Learning','For adults, the biggest challenge is often not a lack of resources, but a lack of consistency and structured feedback.'],
+        ['Work-life balance','Balance does not necessarily mean working less; it means managing energy and priorities more intentionally.'],
+        ['Cities','A livable city should offer opportunities, convenience and enough space for people to slow down.'],
+        ['Education','Education should not only deliver knowledge but also build curiosity, confidence and practical problem-solving skills.']
+      ].map(([t,s]) => `<div class="topic-card"><h3>${t}</h3><p>${s}</p></div>`).join('')}</div>`,
+      'Band 8 答案库': () => band8Answers.map(([q,a]) => `<div class="answer-card"><h3>${q}</h3><p>${a}</p></div>`).join(''),
+      '高分词块': () => `<div class="topic-grid">${[
+        ['观点','From my perspective / I tend to believe / It depends on the context / I wouldn’t say it’s always the case'],
+        ['原因','This is largely due to / A key factor behind this is / One possible explanation is'],
+        ['对比','Compared with the past / Unlike older generations / While some people value X, others care more about Y'],
+        ['让步','That said / Having said that / Of course, this does not apply to everyone'],
+        ['影响','This can lead to / This may have a long-term impact on / It could make people more likely to'],
+        ['HR','align expectations / clarify hiring criteria / candidate experience / structured interview / reduce bias'],
+        ['AI','streamline repetitive tasks / support decision-making / human judgment / thinking partner / digital transformation'],
+        ['成长','learning curve / deliberate practice / feedback loop / step out of my comfort zone']
+      ].map(([t,s]) => `<div class="topic-card"><h3>${t}</h3><p>${s}</p></div>`).join('')}</div>`
+    };
+
+    let currentPhase = localStorage.getItem('ieltsPhase') || 'phase1';
+    let recognition = null;
+
+    function init() {
+      document.getElementById('todayText').textContent = `今天是 ${todayKey}，完成 3 题就算赢。`;
+      renderPhasePicker(); renderChecklist(); renderPhaseContent(); renderDailyRoadmap(); renderTodayQuestions(); renderPracticeSelectors(); renderCorpusTabs(); renderHistory(); loadAiConfigToForm(); updateStats();
+    }
+    function renderPhasePicker(){ document.getElementById('phasePicker').innerHTML = phases.map(p => `<div class="panel" style="margin-bottom:10px;cursor:pointer;${p.id===currentPhase?'border-color:#4f46e5;background:#eef2ff':''}" onclick="setPhase('${p.id}')"><strong>${p.name}</strong><br><span class="muted mini">${p.weeks}</span></div>`).join(''); }
+    function setPhase(id){ currentPhase=id; localStorage.setItem('ieltsPhase',id); renderPhasePicker(); renderPhaseContent(); toast('已切换阶段'); }
+    function renderPhaseContent(){ const p=phases.find(x=>x.id===currentPhase); document.getElementById('phaseTitle').textContent=`${p.name} · ${p.weeks}`; document.getElementById('phaseDesc').textContent=p.desc; document.getElementById('phaseGoals').innerHTML=p.goals.map(g=>`<div class="panel"><span class="pill brand">目标</span><p>${g}</p></div>`).join(''); }
+    function renderDailyRoadmap(){ document.getElementById('dailyRoadmap').innerHTML=dailyTasks.map(([t,b])=>`<div class="road"><strong>${t}</strong><div class="muted mini">${b}</div></div>`).join(''); }
+    function renderTodayQuestions(){ const qs=[['Part 1','Work','What do you like most about your job?'],['Part 2','HR_Recruitment','Describe a time when you solved a difficult problem at work.'],['Part 3','Technology_AI','Do you think AI will replace HR professionals in the future?']]; document.getElementById('todayQuestions').innerHTML=qs.map(([p,t,q])=>`<div class="panel"><span class="pill brand">${p}</span><h3>${q}</h3><p class="muted mini">Topic: ${t}</p><button class="ghost" onclick="jumpToPractice('${p.toLowerCase().replace(' ','')}','${t}','${q.replace(/'/g,"\\'")}')">去练这题</button></div>`).join(''); }
+    function jumpToPractice(part,topic,q){ showSection('practice', document.querySelectorAll('nav.tabs button')[1]); document.getElementById('partSelect').value=part; document.getElementById('topicSelect').value=topic; renderQuestionOptions(); const opts=[...document.getElementById('questionSelect').options]; const hit=opts.find(o=>o.textContent===q); if(hit) document.getElementById('questionSelect').value=hit.value; showQuestion(); }
+    function getTodayChecks(){ return JSON.parse(localStorage.getItem('ieltsChecks:'+todayKey)||'{}'); }
+    function renderChecklist(){ const saved=getTodayChecks(); document.getElementById('checklist').innerHTML=checklist.map((x,i)=>`<label class="check"><input type="checkbox" ${saved[i]?'checked':''} onchange="toggleCheck(${i},this.checked)"><span>${x}</span></label>`).join(''); updateStats(); }
+    function toggleCheck(i,v){ const s=getTodayChecks(); s[i]=v; localStorage.setItem('ieltsChecks:'+todayKey,JSON.stringify(s)); updateStats(); }
+    function updateStats(){ const s=getTodayChecks(); const done=checklist.filter((_,i)=>s[i]).length; const pct=Math.round(done/checklist.length*100); document.getElementById('todayPct').textContent=pct+'%'; document.getElementById('progressBar').style.width=pct+'%'; document.getElementById('streak').textContent=calcStreak(); }
+    function completeToday(){ const s={}; checklist.forEach((_,i)=>s[i]=true); localStorage.setItem('ieltsChecks:'+todayKey,JSON.stringify(s)); const days=JSON.parse(localStorage.getItem('ieltsDoneDays')||'[]'); if(!days.includes(todayKey)) days.push(todayKey); localStorage.setItem('ieltsDoneDays',JSON.stringify(days)); renderChecklist(); renderHistory(); toast('今日打卡完成'); }
+    function resetToday(){ localStorage.removeItem('ieltsChecks:'+todayKey); renderChecklist(); toast('今日已重置'); }
+    function calcStreak(){ const days=new Set(JSON.parse(localStorage.getItem('ieltsDoneDays')||'[]')); let c=0,d=new Date(); while(days.has(d.toISOString().slice(0,10))){ c++; d.setDate(d.getDate()-1); } return c; }
+    function showSection(id,btn){ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); if(id==='history') renderHistory(); }
+    function renderPracticeSelectors(){ const t=document.getElementById('topicSelect'); t.innerHTML=Object.keys(bank).map(x=>`<option value="${x}">${x}</option>`).join(''); renderQuestionOptions(); }
+    function renderQuestionOptions(){ const part=document.getElementById('partSelect').value; const topic=document.getElementById('topicSelect').value||Object.keys(bank)[0]; document.getElementById('questionSelect').innerHTML=bank[topic][part].map((q,i)=>`<option value="${i}">${q}</option>`).join(''); showQuestion(); }
+    function showQuestion(){ const part=document.getElementById('partSelect').value; const topic=document.getElementById('topicSelect').value; const q=bank[topic][part][Number(document.getElementById('questionSelect').value||0)]; document.getElementById('questionTitle').textContent=q; document.getElementById('questionHint').textContent=part==='part1'?'20-35 秒：直接回答 + 原因 + 小例子。':part==='part2'?'准备 1 分钟，说 1分40秒-2分钟：背景 + 细节 + 感受 + 影响。':'45-60 秒：观点 + 原因 + 例子 + 让步/对比。'; renderAnswerFramework(part); }
+    function renderAnswerFramework(part){ const fw=answerFrameworks[part]; document.getElementById('answerFramework').innerHTML=`<strong>${fw.title}</strong><ul>${fw.bullets.map(x=>`<li>${x}</li>`).join('')}</ul><p class="mini"><strong>开头句：</strong>${fw.starter}</p>`; }
+    function randomQuestion(){ const part=document.getElementById('partSelect').value; const topics=Object.keys(bank); const topic=topics[Math.floor(Math.random()*topics.length)]; document.getElementById('topicSelect').value=topic; renderQuestionOptions(); const len=bank[topic][part].length; document.getElementById('questionSelect').value=Math.floor(Math.random()*len); showQuestion(); }
+    function insertStructure(){ const part=document.getElementById('partSelect').value; const fw=answerFrameworks[part]; document.getElementById('answerInput').value=fw.bullets.map(x=>x.split('：')[0]+': ...').join('\n')+'\n\nStarter: '+fw.starter; }
+    function startSpeech(){ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return toast('当前浏览器不支持语音识别，可手动输入'); recognition=new SR(); recognition.lang='en-US'; recognition.continuous=true; recognition.interimResults=true; recognition.onresult=e=>{ let txt=''; for(let i=e.resultIndex;i<e.results.length;i++){ if(e.results[i].isFinal) txt+=e.results[i][0].transcript+' '; } if(txt) document.getElementById('answerInput').value+=txt; }; recognition.start(); toast('语音转写已开始'); }
+    function stopSpeech(){ if(recognition) recognition.stop(); toast('语音转写已停止'); }
+    function getAiConfig(){ const s=JSON.parse(localStorage.getItem('ieltsAiConfig')||'{}'); return {provider:s.provider||'sso', apiBase:s.apiBase||DEFAULT_SSO_API_URL, model:s.model||DEFAULT_SSO_MODEL, apiKey:s.apiKey||''}; }
+    function loadAiConfigToForm(){ const c=getAiConfig(); const p=document.getElementById('providerSelect'); if(!p) return; p.value=c.provider; document.getElementById('apiBaseInput').value=c.apiBase; document.getElementById('modelInput').value=c.model; document.getElementById('apiKeyInput').value=c.apiKey; toggleProviderHelp(); }
+    function toggleProviderHelp(){ const p=document.getElementById('providerSelect')?.value||'sso'; const h=document.getElementById('providerHelp'); if(h) h.textContent=p==='sso'?'公司 SSO：适合公司网络，不需要 API Key。':'自定义接口：适合 GitHub Pages、普通 WiFi 和手机浏览器，需要 OpenAI-compatible 地址与 API Key。'; }
+    function saveAiConfig(){ const provider=document.getElementById('providerSelect').value; const apiBase=document.getElementById('apiBaseInput').value.trim()||DEFAULT_SSO_API_URL; const model=document.getElementById('modelInput').value.trim()||DEFAULT_SSO_MODEL; const apiKey=document.getElementById('apiKeyInput').value.trim(); localStorage.setItem('ieltsAiConfig',JSON.stringify({provider,apiBase,model,apiKey})); toast('AI 配置已保存'); }
+    function resetAiConfig(){ localStorage.removeItem('ieltsAiConfig'); loadAiConfigToForm(); toast('已恢复默认 SSO'); }
+    async function scoreAnswer(){ const answer=document.getElementById('answerInput').value.trim(); if(!answer) return toast('请先输入英文回答'); const question=document.getElementById('questionTitle').textContent; const part=document.getElementById('partSelect').value; const topic=document.getElementById('topicSelect').value; const loading=document.getElementById('loading'); loading.style.display='inline'; document.getElementById('scoreResult').innerHTML='<p class="muted">AI 正在评分，请稍候...</p>'; const systemPrompt='你是严格但鼓励人的 IELTS Speaking 考官和口语教练。请用中文反馈，英文示范答案保持英文。用户提交的是文本或转写，Pronunciation 只能有限估计。'; const userPrompt=`请评估以下雅思口语回答。\nPart: ${part}\nTopic: ${topic}\nQuestion: ${question}\nCandidate answer:\n${answer}\n\n请输出：1. Overall estimated band；2. 四项评分；3. 主要扣分点；4. Band 8 sample answer；5. 8个高分词块；6. 下一次练习动作。`; try{ const cfg=getAiConfig(); if(cfg.provider==='custom'&&!cfg.apiKey) throw new Error('请先填写自定义接口 API Key，或切回 SSO。'); const headers={'Content-Type':'application/json'}; const init={method:'POST',headers,body:JSON.stringify({model:cfg.model,messages:[{role:'system',content:systemPrompt},{role:'user',content:userPrompt}],temperature:.35,max_tokens:2200,stream:false})}; if(cfg.provider==='sso') init.credentials='include'; else headers.Authorization=`Bearer ${cfg.apiKey}`; const res=await fetch(cfg.apiBase,init); if(!res.ok) throw new Error('HTTP '+res.status); const data=await res.json(); const content=data.choices?.[0]?.message?.content||'未获得有效评分结果。'; renderScore(content); savePractice({question,part,topic,answer,score:content,at:new Date().toISOString()}); }catch(err){ const fb=localFallbackScore(answer,question); renderScore(fb+`<p class="muted mini">AI 接口调用失败，已用本地规则临时反馈。错误：${err.message}</p>`); savePractice({question,part,topic,answer,score:'本地规则评分：'+fb,at:new Date().toISOString()}); } finally{ loading.style.display='none'; renderHistory(); } }
+    function renderScore(c){ document.getElementById('scoreResult').innerHTML=String(c).replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>'); }
+    function localFallbackScore(answer,question){ const words=answer.split(/\s+/).filter(Boolean).length; const complex=(answer.match(/although|while|whereas|because|which|that|if|compared|however|therefore|especially/gi)||[]).length; const discourse=(answer.match(/for example|that said|from my perspective|as a result|in my experience/gi)||[]).length; let band=5.5; if(words>80) band+=.5; if(words>140) band+=.5; if(complex>=3) band+=.5; if(discourse>=2) band+=.5; band=Math.min(7.5,band).toFixed(1); return `<h3>本地临时评分：${band}</h3><p><strong>题目：</strong>${question}</p><p>答案约 ${words} 词。冲 8 需要更清晰的结构、更具体的例子、更自然的让步/对比。</p><div class="answer-card"><h3>Band 8 骨架</h3><p>Direct answer + specific reason + workplace example + short reflection/concession.</p></div>`; }
+    function savePractice(item){ const list=JSON.parse(localStorage.getItem('ieltsPracticeHistory')||'[]'); list.unshift(item); localStorage.setItem('ieltsPracticeHistory',JSON.stringify(list.slice(0,120))); }
+    function savePracticeOnly(){ const answer=document.getElementById('answerInput').value.trim(); if(!answer) return toast('请先输入回答'); savePractice({question:document.getElementById('questionTitle').textContent,part:document.getElementById('partSelect').value,topic:document.getElementById('topicSelect').value,answer,score:'未评分',at:new Date().toISOString()}); renderHistory(); toast('已保存'); }
+    function clearAnswer(){ document.getElementById('answerInput').value=''; document.getElementById('scoreResult').textContent='提交回答后，这里会显示总分预估、四项评分、扣分点、Band 8 高分答案和可背词块。'; }
+    function renderCorpusTabs(){ const names=Object.keys(corpus); document.getElementById('corpusTabs').innerHTML=names.map((n,i)=>`<button class="${i===0?'active':''}" onclick="showCorpus('${n}',this)">${n}</button>`).join(''); showCorpus(names[0],document.querySelector('#corpusTabs button')); }
+    function showCorpus(name,btn){ document.querySelectorAll('#corpusTabs button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); document.getElementById('corpusContent').innerHTML=corpus[name](); }
+    function renderQuestionCorpus(){ return `<div class="topic-grid">${Object.entries(bank).map(([topic,parts])=>`<div class="topic-card"><h3>${topic}</h3><p><strong>Part 1：</strong>${parts.part1.join(' / ')}</p><p><strong>Part 2：</strong>${parts.part2.join(' / ')}</p><p><strong>Part 3：</strong>${parts.part3.join(' / ')}</p></div>`).join('')}</div>`; }
+    function renderHistory(){ const list=JSON.parse(localStorage.getItem('ieltsPracticeHistory')||'[]'); const days=JSON.parse(localStorage.getItem('ieltsDoneDays')||'[]'); document.getElementById('historyList').innerHTML=`<div class="panel"><strong>已打卡：</strong>${days.length?days.join('，'):'暂无'}</div>`+list.map(x=>`<div class="history-item"><span class="pill brand">${x.part}</span><span class="pill">${x.topic}</span><span class="pill">${new Date(x.at).toLocaleString()}</span><h3>${x.question}</h3><p class="muted"><strong>回答：</strong>${escapeHtml(x.answer).slice(0,520)}${x.answer.length>520?'...':''}</p><details><summary>查看反馈</summary><p>${String(x.score).replace(/\n/g,'<br>')}</p></details></div>`).join(''); }
+    function exportHistory(){ const data={days:JSON.parse(localStorage.getItem('ieltsDoneDays')||'[]'),practice:JSON.parse(localStorage.getItem('ieltsPracticeHistory')||'[]')}; const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`ielts-history-${todayKey}.json`; a.click(); URL.revokeObjectURL(url); }
+    function clearHistory(){ if(!confirm('确认清空所有记录？')) return; Object.keys(localStorage).filter(k=>k.startsWith('ielts')).forEach(k=>localStorage.removeItem(k)); currentPhase='phase1'; init(); toast('记录已清空'); }
+    function escapeHtml(str){ return String(str).replace(/[&<>"]/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s])); }
+    function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.style.display='block'; setTimeout(()=>el.style.display='none',2600); }
+    init();
+  </script>
+</body>
+</html>

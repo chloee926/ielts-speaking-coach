@@ -1,0 +1,12 @@
+::ffff:127.0.0.1 - - [17/May/2026 23:19:46] "HEAD /index.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [17/May/2026 23:19:58] "GET /index.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [17/May/2026 23:47:07] "GET /index.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [17/May/2026 23:47:07] code 404, message File not found
+::ffff:127.0.0.1 - - [17/May/2026 23:47:07] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [17/May/2026 23:59:26] "HEAD /index.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [17/May/2026 23:59:43] "GET /index.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [18/May/2026 00:13:58] "GET /index.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [18/May/2026 00:20:35] "HEAD /index.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [18/May/2026 00:20:46] "GET /index.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [18/May/2026 00:20:46] "GET /index.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [18/May/2026 09:46:44] "GET /index.html HTTP/1.1" 304 -
